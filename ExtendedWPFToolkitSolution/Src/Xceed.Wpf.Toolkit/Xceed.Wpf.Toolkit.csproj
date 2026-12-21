@@ -1,6 +1,6 @@
-<Project Sdk="LibreWPF.Sdk">
+<Project Sdk="OpenAvalon.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0-windows</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>Xceed.Wpf.Toolkit</RootNamespace>
     <AssemblyName>Xceed.Wpf.Toolkit</AssemblyName>
     <UseWPF>true</UseWPF>
@@ -17,9 +17,9 @@
        headers and the Ms-PL text stay (section 3(C)). Version 3.7.0 of the community edition plus the fork's changes. -->
   <PropertyGroup>
     <PackageId>LeXtudio.Wpf.Toolkit</PackageId>
-    <Version>3.7.2</Version>
+    <Version>3.7.3</Version>
     <Authors>Xceed Software Inc. (original authors); LeXtudio</Authors>
-    <Description>Toolkit for WPF controls, based on the Community Edition (Ms-PL) of the open-source toolkit originally published by Xceed Software Inc. and maintained here by LeXtudio for LibreWPF on .NET 10: dark theme and property grid fixes, no System.Security.Permissions reference. Not affiliated with or endorsed by Xceed Software Inc.</Description>
+    <Description>Toolkit for WPF controls, based on the Community Edition (Ms-PL) of the open-source toolkit originally published by Xceed Software Inc. and maintained here by LeXtudio for OpenAvalon on .NET 10: dark theme and property grid fixes, no System.Security.Permissions reference. Not affiliated with or endorsed by Xceed Software Inc.</Description>
     <PackageLicenseFile>license.md</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageProjectUrl>https://github.com/lextudio/wpftoolkit</PackageProjectUrl>
@@ -41,6 +41,6 @@
 
   <ItemGroup>
     <!-- Only Zoombox/MaskedTextBox/MessageBox use legacy Code-Access-Security permission demands
-         (EnvironmentPermission/UIPermission), which moved out of the BCL into System.Security.Permissions, which LibreWPF.Sdk already references. -->
+         (EnvironmentPermission/UIPermission), which moved out of the BCL into System.Security.Permissions, which OpenAvalon.Sdk already references. -->
   </ItemGroup>
 </Project>
