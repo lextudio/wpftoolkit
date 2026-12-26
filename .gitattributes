@@ -1,0 +1,2 @@
+# The upstream sources have CRLF line endings; a CR before LF is not trailing whitespace.
+* whitespace=cr-at-eol

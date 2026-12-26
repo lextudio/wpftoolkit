@@ -1186,6 +1186,22 @@ namespace Xceed.Wpf.Toolkit.PropertyGrid
       return NameColumnWidth + 10;
     }
 
+    /// <summary>
+    /// Whether the pointer is on a property row. Only those have a name column: the rows' panel can hold
+    /// other elements over the grid's whole width, and category headers have no column, either.
+    /// </summary>
+    bool IsOnRow( MouseEventArgs e )
+    {
+      var hit = e.OriginalSource as DependencyObject;
+      // Where the thumb takes input it covers the boundary over the grid's whole height: look below it.
+      if( ( _dragThumb != null ) && ( hit is Visual visual ) && _dragThumb.IsAncestorOf( visual ) )
+      {
+        var rows = _containerHelper?.ChildrenItemsControl;
+        hit = ( rows == null ) ? null : rows.InputHitTest( e.GetPosition( rows ) ) as DependencyObject;
+      }
+      return ( hit != null ) && ( TreeHelper.FindParent<PropertyItemBase>( hit, true ) != null );
+    }
+
     void Grid_PreviewMouseLeftButtonDown( object sender, MouseButtonEventArgs e )
     {
       if( _isResizingNameColumn )
@@ -1195,7 +1211,7 @@ namespace Xceed.Wpf.Toolkit.PropertyGrid
       // preview event, so this works regardless of LibreWPF's hit-testing quirks; presses
       // elsewhere fall through to the rows/editors normally.
       var position = e.GetPosition( this );
-      if( Math.Abs( position.X - NameColumnBoundaryX() ) <= 5 )
+      if( Math.Abs( position.X - NameColumnBoundaryX() ) <= 5 && IsOnRow( e ) )
       {
         _isResizingNameColumn = true;
         _nameColumnResizeStart = position;
@@ -1223,7 +1239,12 @@ namespace Xceed.Wpf.Toolkit.PropertyGrid
         // Not dragging: drive the hover line's visibility from proximity to the column
         // boundary (same band as the drag start) - the thumb itself is never hit-testable
         // on LibreWPF, so its IsMouseOver cannot drive the visual.
-        var near = Math.Abs( position.X - NameColumnBoundaryX() ) <= 5;
+        var onRow = IsOnRow( e );
+        var near = Math.Abs( position.X - NameColumnBoundaryX() ) <= 5 && onRow;
+        // Off the rows the thumb must not take the press, or it would resize the column by itself, and
+        // what lies there would not get the press.
+        if( _dragThumb != null )
+          _dragThumb.IsHitTestVisible = onRow;
         if( near != _resizeLineNear )
         {
           _resizeLineNear = near;
