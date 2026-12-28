@@ -27,10 +27,12 @@
   <conv:WizardPageButtonVisibilityConverter x:Key="WizardPageButtonVisibilityConverter" />
 
   <Style TargetType="{x:Type local:Wizard}">
+    <Setter Property="Foreground"
+            Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" />
     <Setter Property="Background"
             Value="Transparent" />
     <Setter Property="BorderBrush"
-            Value="{DynamicResource {x:Static themes:ResourceKeys.ControlNormalBorderKey}}" />
+            Value="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}" />
     <Setter Property="BorderThickness"
             Value="1" />
     <Setter Property="ItemsPanel">
@@ -263,11 +265,13 @@
   </ControlTemplate>
 
   <Style TargetType="{x:Type local:WizardPage}">
+    <Setter Property="Foreground"
+            Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" />
     <Style.Triggers>
       <Trigger Property="PageType"
                Value="Blank">
         <Setter Property="Background"
-                Value="{StaticResource PanelBackgroundBrush}" />
+                Value="{DynamicResource {x:Static SystemColors.ControlBrushKey}}" />
         <Setter Property="BorderThickness"
                 Value="0" />
         <Setter Property="Template"
@@ -276,24 +280,24 @@
       <Trigger Property="PageType"
                Value="Exterior">
         <Setter Property="Background"
-                Value="White" />
+                Value="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" />
         <Setter Property="BorderThickness"
                 Value="0" />
         <Setter Property="ExteriorPanelBackground"
-                Value="{StaticResource PanelBackgroundBrush}" />
+                Value="{DynamicResource {x:Static SystemColors.ControlBrushKey}}" />
         <Setter Property="Template"
                 Value="{StaticResource ExteriorWizardPageTemplate}" />
       </Trigger>
       <Trigger Property="PageType"
                Value="Interior">
         <Setter Property="Background"
-                Value="{StaticResource PanelBackgroundBrush}" />
+                Value="{DynamicResource {x:Static SystemColors.ControlBrushKey}}" />
         <Setter Property="BorderBrush"
-                Value="{x:Static SystemColors.ActiveBorderBrush}" />
+                Value="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}" />
         <Setter Property="BorderThickness"
                 Value="0,1,0,0" />
         <Setter Property="HeaderBackground"
-                Value="White" />
+                Value="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" />
         <Setter Property="Template"
                 Value="{StaticResource InteriorWizardPageTemplate}" />
       </Trigger>
