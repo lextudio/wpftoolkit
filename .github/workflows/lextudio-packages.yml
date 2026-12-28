@@ -25,16 +25,9 @@ env:
 
 jobs:
   validate:
-    name: Validate (${{ matrix.name }})
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: windows-x64
-            runner: windows-2025
-          - name: macos-arm64
-            runner: macos-15
-    runs-on: ${{ matrix.runner }}
+    # Windows only: the package is the same from every system, and GitHub's macOS runners are often not available
+    name: Validate (windows-x64)
+    runs-on: windows-2025
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-dotnet@v5
@@ -49,7 +42,6 @@ jobs:
           $packages = @(Get-ChildItem nupkg -Filter 'LeXtudio.Wpf.Toolkit.*.nupkg')
           if ($packages.Count -ne 1) { throw "Expected one package, found: $($packages.Name -join ', ')." }
       - name: Upload validated package
-        if: matrix.name == 'windows-x64'
         uses: actions/upload-artifact@v7
         with:
           name: toolkit-nupkg
